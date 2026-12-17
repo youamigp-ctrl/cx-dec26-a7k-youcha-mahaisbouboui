@@ -1,6 +1,6 @@
 // Hors-ligne : sert les fichiers depuis le cache, met à jour en arrière-plan.
 // Changer VERSION à chaque modification du contenu pour forcer la mise à jour.
-const VERSION = "cancun-v6";
+const VERSION = "cancun-v7";
 const FILES = ["./", "index.html", "styles.css", "data.js", "adhkar.js", "app.js", "manifest.webmanifest", "icon-180.png", "icon-512.png"];
 
 self.addEventListener("install", (e) => {

@@ -107,7 +107,11 @@
     if (!s) return "";
     const cls = s.level === "stop" ? "red" : s.level === "warn" ? "amber" : "green";
     const night = SUPP_NIGHT_BEFORE_EARLY[day.date];
-    return `<div class="box ${cls}"><h3>💊 Compléments</h3><p>${esc(s.txt)}</p>${night ? `<p>🌙 ${esc(night)}</p>` : ""}
+    const lytes = LYTES_DAYS[day.date];
+    return `<div class="box plain"><h3>🛡️ Santé (vous deux)</h3>
+        <p>🦠 <b>Bio-K+</b> : ${esc(BIOK_TXT)}</p>
+        ${lytes ? `<p>⚡ <b>Krono Lytes</b> : ${esc(lytes)}</p>` : ""}</div>
+      <div class="box ${cls}"><h3>💊 Compléments (Youcef)</h3><p>${esc(s.txt)}</p>${night ? `<p>🌙 ${esc(night)}</p>` : ""}
       <p class="small" style="opacity:.8">Rappel prudent, pas un avis médical.</p></div>`;
   }
 
@@ -328,7 +332,13 @@
       <div class="card"><textarea id="notes" placeholder="Numéros de confirmation, contacts… Ces notes restent sur ce téléphone seulement."></textarea></div>
       <h2>Bonnes pratiques</h2>
       <div class="box plain"><ul>${GOOD_PRACTICES.map((g) => `<li>${esc(g)}</li>`).join("")}</ul></div>
-      <h2>💊 Compléments : la règle simple</h2>
+      <h2>🛡️ Santé : vous deux</h2>
+      <div class="box plain"><ul>
+        <li><b>Bio-K+ Soins quotidiens :</b> 1 capsule chacun par jour, du 17 au 31 déc. (30 capsules).</li>
+        <li><b>Krono Lytes Fizz :</b> 1 comprimé chacun dans une bouteille d'eau les jours chauds : 20 (plongée), 21 (Xcaret), 23 (Chichén), 26 (Isla Mujeres).</li>
+        <li><b>2 comprimés en réserve</b> pour un coup de chaleur ou un estomac à l'envers (pour se réhydrater).</li>
+        <li class="small muted">Suivre les indications de l'emballage.</li></ul></div>
+      <h2>💊 Compléments (Youcef) : la règle simple</h2>
       <div class="box plain"><ul>
         <li><b>Plongée (20 déc.) :</b> rien le matin, tout reprendre au souper.</li>
         <li><b>Excursions (21, 23, 26) :</b> pas de citrulline (chaleur, tension), magnésium le soir seulement.</li>

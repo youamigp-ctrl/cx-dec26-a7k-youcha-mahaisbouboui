@@ -261,6 +261,8 @@ const PRETRIP = [
   "T-shirts anti-UV + crème solaire biodégradable",
   "Maillots, serviette pour les excursions, sandales d'eau",
   "Compléments alimentaires pour 11 jours",
+  "Bio-K+ : commencer dès maintenant, 1 capsule chacun par jour (30 capsules = jusqu'au 31 déc.)",
+  "Mettre Bio-K+ et Krono Lytes dans le bagage de cabine",
   "Captures d'écran des confirmations importantes (si pas de réseau)",
   "Installer cette app sur les 2 iPhone et l'ouvrir une fois en Wi-Fi",
   "Plan : réserver tous les soupers au Guest Experience dès l'arrivée (voir Restos → Mes soupers)",
@@ -284,6 +286,14 @@ const SUPP = {
     level: "warn",
     txt: "Jour de transport : citrulline à sauter. Magnésium ce soir une fois arrivés. Théanine ok si le vol stresse.",
   },
+};
+// Bio-K+ Soins quotidiens (30 capsules = 15 jours pour 2) et Krono Lytes Fizz (10 comprimés = 5 prises pour 2)
+const BIOK_TXT = "1 capsule chacun aujourd'hui, de préférence à la même heure (ex. au déjeuner). Conservation : suivre l'étiquette.";
+const LYTES_DAYS = {
+  "2026-12-20": "1 comprimé chacun dans une bouteille d'eau, au retour de la plongée (l'eau salée et le soleil déshydratent).",
+  "2026-12-21": "1 comprimé chacun dans une bouteille d'eau vers midi : longue journée au soleil à Xcaret.",
+  "2026-12-23": "1 comprimé chacun dans une bouteille d'eau en fin de matinée, après Chichén Itzá (peu d'ombre).",
+  "2026-12-26": "1 comprimé chacun dans une bouteille d'eau en début d'après-midi, à Playa Norte.",
 };
 const SUPP_NIGHT_BEFORE_EARLY = {
   "2026-12-19": "Ce soir : théanine + magnésium peuvent aider à s'endormir tôt (lever tôt demain).",

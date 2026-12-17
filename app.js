@@ -102,17 +102,36 @@
       </div></div></div>`;
   }
 
+  // Programme santé du jour : liste triée par heure
+  function healthRows(date) {
+    const H = HEALTH, rows = [];
+    const mt = H.morningTimes[date] || H.morningDefault;
+    rows.push({ t: mt, ico: "🌅", what: "Déjeuner", lui: "1 Bio-K+", elle: "1 Bio-K+ + GABA + berbérine (sa routine)", note: H.diveNote[date] });
+    if (date === "2026-12-18") rows.push({ t: "12:30", ico: "✈️", what: "Avant le vol (loading Bio-K+)", both: "1 Bio-K+ chacun" });
+    const ly = H.lytes[date];
+    if (ly) rows.push({ t: ly.t, ico: "💧", what: "Krono Lytes Fizz", both: "1 comprimé chacun dans une bouteille d'eau", note: ly.note });
+    if (date !== "2026-12-28") rows.push({ t: "17:00", ico: "🍫", what: "Chocolat Lindt 85 % (selon l'envie)", both: "≈ 20 g chacun, entre 17 h et 18 h" });
+    const en = H.energy[date];
+    if (en) rows.push({ t: en.t, ico: "💪", what: "Formule énergie / focus", lui: "L-citrulline 5 g + L-théanine 250 mg (1 capsule) dans un grand verre d'eau, 45 à 60 min avant la soirée", note: en.note });
+    const et = H.eveningTimes[date] || H.eveningDefault;
+    rows.push({ t: et, ico: "🌙", what: "Soir, avant le coucher", both: "Magnésium en poudre dans de l'eau tiède + 1 safran affron", note: H.eveningNotes[date] });
+    return rows.sort((a, b) => mins(a.t) - mins(b.t));
+  }
+
   function suppBlock(day) {
-    const s = SUPP[day.supp];
-    if (!s) return "";
-    const cls = s.level === "stop" ? "red" : s.level === "warn" ? "amber" : "green";
-    const night = SUPP_NIGHT_BEFORE_EARLY[day.date];
-    const lytes = LYTES_DAYS[day.date];
-    return `<div class="box plain"><h3>🛡️ Santé (vous deux)</h3>
-        <p>🦠 <b>Bio-K+</b> : ${esc(BIOK_TXT)}</p>
-        ${lytes ? `<p>⚡ <b>Krono Lytes</b> : ${esc(lytes)}</p>` : ""}</div>
-      <div class="box ${cls}"><h3>💊 Compléments (Youcef)</h3><p>${esc(s.txt)}</p>${night ? `<p>🌙 ${esc(night)}</p>` : ""}
-      <p class="small" style="opacity:.8">Rappel prudent, pas un avis médical.</p></div>`;
+    const rows = healthRows(day.date);
+    const label = (t) => (t === "23:59" ? "Retour" : fmtT(t));
+    const no = HEALTH.noEnergy[day.date];
+    return `<h2>💊 Santé du jour</h2><div class="card tight"><ul class="tl">${rows.map((r) => `
+      <li><div class="time">${label(r.t)}</div><div>
+        <div class="txt">${r.ico} <b>${esc(r.what)}</b></div>
+        ${r.both ? `<div class="sub"><b>Vous deux :</b> ${esc(r.both)}</div>` : ""}
+        ${r.lui ? `<div class="sub"><b>Lui :</b> ${esc(r.lui)}</div>` : ""}
+        ${r.elle ? `<div class="sub"><b>Elle :</b> ${esc(r.elle)}</div>` : ""}
+        ${r.note ? `<div class="sub">→ ${esc(r.note)}</div>` : ""}
+      </div></li>`).join("")}</ul></div>
+      ${no ? `<p class="small muted" style="padding:0 4px">🚫 ${esc(no)}</p>` : ""}
+      <p class="small muted" style="padding:0 4px">Rappel prudent, pas un avis médical.</p>`;
   }
 
   function dayBody(day, isToday) {
@@ -332,18 +351,18 @@
       <div class="card"><textarea id="notes" placeholder="Numéros de confirmation, contacts… Ces notes restent sur ce téléphone seulement."></textarea></div>
       <h2>Bonnes pratiques</h2>
       <div class="box plain"><ul>${GOOD_PRACTICES.map((g) => `<li>${esc(g)}</li>`).join("")}</ul></div>
-      <h2>🛡️ Santé : vous deux</h2>
+      <h2>💊 Programme santé</h2>
       <div class="box plain"><ul>
-        <li><b>Bio-K+ Soins quotidiens :</b> 1 capsule chacun par jour, du 17 au 31 déc. (30 capsules).</li>
-        <li><b>Krono Lytes Fizz :</b> 1 comprimé chacun dans une bouteille d'eau les jours chauds : 20 (plongée), 21 (Xcaret), 23 (Chichén), 26 (Isla Mujeres).</li>
-        <li><b>2 comprimés en réserve</b> pour un coup de chaleur ou un estomac à l'envers (pour se réhydrater).</li>
-        <li class="small muted">Suivre les indications de l'emballage.</li></ul></div>
-      <h2>💊 Compléments (Youcef) : la règle simple</h2>
+        <li><b>🌅 Déjeuner, tous les jours :</b> Lui : 1 Bio-K+. Elle : 1 Bio-K+ + GABA + berbérine (sa routine). Au déjeuner, quelle que soit l'heure.</li>
+        <li><b>📦 Loading Bio-K+ le 18 :</b> 1 au déjeuner + 1 avant le vol, puis 1 par jour du 19 au 28 (24 capsules sur 30).</li>
+        <li><b>🍫 17 h–18 h, selon l'envie :</b> Lindt 85 %, ≈ 20 g chacun (vérifier le poids d'un carré sur l'emballage).</li>
+        <li><b>🌙 Soir, 30 à 60 min avant le coucher (≈ 22 h) :</b> vous deux, magnésium en poudre dans de l'eau tiède + 1 safran affron. Plus tôt le 22 (21 h), au retour le 21.</li>
+        <li><b>💧 Krono Lytes :</b> 1 comprimé chacun le 20 (13 h), le 21 (midi), le 23 (fin de matinée) et le 26 (Playa Norte). 2 en réserve pour un coup de chaleur.</li></ul></div>
+      <h2>💪 Formule énergie / focus (Lui)</h2>
       <div class="box plain"><ul>
-        <li><b>Plongée (20 déc.) :</b> rien le matin, tout reprendre au souper.</li>
-        <li><b>Excursions (21, 23, 26) :</b> pas de citrulline (chaleur, tension), magnésium le soir seulement.</li>
-        <li><b>Jours d'avion (18, 28) :</b> pas de citrulline, magnésium une fois arrivés.</li>
-        <li><b>Jours de repos :</b> routine habituelle, magnésium le soir.</li>
+        <li>L-citrulline 5 g + L-théanine 250 mg (1 capsule) dans un grand verre d'eau, 45 à 60 min avant une soirée tranquille.</li>
+        <li><b>Jours prévus :</b> 19 (après le souper), 20 (17 h), 22 (17 h), 24 et 25 (17 h–18 h), 26 (≈ 20 h, après un grand verre d'eau), 27 (selon la dispo).</li>
+        <li><b>Pas de formule :</b> 21 (Xcaret), 23 (Chichén Itzá), 28 (vol de retour).</li>
         <li class="small muted">Rappel prudent, pas un avis médical : en cas de doute, demander à un pharmacien.</li></ul></div>
       <h2>Plans</h2>
       <div class="maps">${places.map(([l, q]) => `<a href="${mapUrl(q)}" target="_blank" rel="noopener">📍 ${esc(l)}</a>`).join("")}</div>

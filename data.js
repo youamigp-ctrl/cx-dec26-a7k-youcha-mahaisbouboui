@@ -7,7 +7,7 @@ const TRIP = {
   hotel: "NYX Hotel Cancún — Sunset Suite",
 };
 
-// supp: type de journée pour les rappels de compléments (voir SUPP)
+// supp: (ancien champ, plus utilisé : voir HEALTH)
 // dinner: souper du soir. cand=true → soir où un souper à la carte est possible (voir Restos → Mes soupers)
 const DAYS = [
   {
@@ -260,45 +260,51 @@ const PRETRIP = [
   "Tenue formelle pour les restos : pantalon, chemise ou polo, chaussures fermées",
   "T-shirts anti-UV + crème solaire biodégradable",
   "Maillots, serviette pour les excursions, sandales d'eau",
-  "Compléments alimentaires pour 11 jours",
-  "Bio-K+ : commencer dès maintenant, 1 capsule chacun par jour (30 capsules = jusqu'au 31 déc.)",
-  "Mettre Bio-K+ et Krono Lytes dans le bagage de cabine",
+  "Stock santé dans le bagage de cabine : Bio-K+, Krono Lytes, magnésium, safran affron, L-citrulline, L-théanine, Lindt 85 %, GABA + berbérine",
+  "Bio-K+ : le 18, 1 capsule chacun au déjeuner + 1 avant le vol, puis 1 par jour du 19 au 28",
   "Captures d'écran des confirmations importantes (si pas de réseau)",
   "Installer cette app sur les 2 iPhone et l'ouvrir une fois en Wi-Fi",
   "Plan : réserver tous les soupers au Guest Experience dès l'arrivée (voir Restos → Mes soupers)",
 ];
 
-// Rappels compléments (L-théanine, L-citrulline, safran affron, magnésium). Prudence, pas un avis médical.
-const SUPP = {
-  repos: {
-    level: "ok",
-    txt: "Jour tranquille : routine habituelle. Le magnésium de préférence le soir.",
+// ---------- PROGRAMME SANTÉ / SUPPLÉMENTATION ----------
+// Lui = Youcef · Elle = sa conjointe (sa routine GABA + berbérine reste inchangée).
+// Rappel prudent, pas un avis médical.
+const HEALTH = {
+  // Déjeuner : 8 h 30 par défaut, sinon l'heure réelle du déjeuner ce jour-là
+  morningDefault: "08:30",
+  morningTimes: { "2026-12-18": "08:00", "2026-12-20": "06:45", "2026-12-21": "06:30", "2026-12-22": "09:30", "2026-12-23": "05:00", "2026-12-28": "09:00" },
+  // Soir : 22 h par défaut (30 à 60 min avant le coucher)
+  eveningDefault: "22:00",
+  eveningTimes: { "2026-12-21": "22:45", "2026-12-22": "21:00", "2026-12-28": "23:59" },
+  eveningNotes: {
+    "2026-12-21": "Dès le retour de Xcaret (arrivée vers 22 h 30).",
+    "2026-12-22": "Plus tôt ce soir : coucher à 21 h 30, départ à 5 h 30 demain.",
+    "2026-12-28": "En rentrant à la maison (atterrissage à 23 h 10).",
   },
-  plongee: {
-    level: "stop",
-    txt: "Matin : RIEN avant la plongée (théanine, citrulline, magnésium, safran). On évite tout ce qui peut jouer sur la vigilance ou la tension en plongée. Tout reprendre au souper.",
+  // Formule énergie/focus (Lui) : L-citrulline 5 g + L-théanine 250 mg (1 capsule) dans un grand verre d'eau
+  energy: {
+    "2026-12-19": { t: "21:00", note: "Après le souper." },
+    "2026-12-20": { t: "17:00", note: "Avant le souper (bien après la plongée)." },
+    "2026-12-22": { t: "17:00", note: "Avant le souper." },
+    "2026-12-24": { t: "17:30", note: "Entre 17 h et 18 h, avant le réveillon." },
+    "2026-12-25": { t: "17:30", note: "Entre 17 h et 18 h, pour la soirée de Noël." },
+    "2026-12-26": { t: "20:00", note: "De retour du ferry. Après une journée au soleil : boire un grand verre d'eau avant, et sauter si tu te sens à plat." },
+    "2026-12-27": { t: "15:00", note: "Selon la dispo, par exemple avant de partir au centre-ville." },
   },
-  excursion: {
-    level: "warn",
-    txt: "Pas de citrulline aujourd'hui (chaleur et effort, risque de baisse de tension). Magnésium seulement ce soir (effet digestif en trajet). Théanine et safran : ok avec un repas.",
+  noEnergy: {
+    "2026-12-21": "Pas de formule énergie aujourd'hui (Xcaret).",
+    "2026-12-23": "Pas de formule énergie aujourd'hui (Chichén Itzá).",
+    "2026-12-28": "Pas de formule énergie aujourd'hui (vol de retour).",
   },
-  voyage: {
-    level: "warn",
-    txt: "Jour de transport : citrulline à sauter. Magnésium ce soir une fois arrivés. Théanine ok si le vol stresse.",
+  // Krono Lytes Fizz : 1 comprimé chacun dans une bouteille d'eau (10 comprimés = 4 jours × 2 + 2 en réserve)
+  lytes: {
+    "2026-12-20": { t: "13:00", note: "Au retour de la plongée." },
+    "2026-12-21": { t: "12:00", note: "À midi, pendant Xcaret." },
+    "2026-12-23": { t: "11:30", note: "En fin de matinée, à Chichén Itzá." },
+    "2026-12-26": { t: "14:00", note: "À Playa Norte." },
   },
-};
-// Bio-K+ Soins quotidiens (30 capsules = 15 jours pour 2) et Krono Lytes Fizz (10 comprimés = 5 prises pour 2)
-const BIOK_TXT = "1 capsule chacun aujourd'hui, de préférence à la même heure (ex. au déjeuner). Conservation : suivre l'étiquette.";
-const LYTES_DAYS = {
-  "2026-12-20": "1 comprimé chacun dans une bouteille d'eau, au retour de la plongée (l'eau salée et le soleil déshydratent).",
-  "2026-12-21": "1 comprimé chacun dans une bouteille d'eau vers midi : longue journée au soleil à Xcaret.",
-  "2026-12-23": "1 comprimé chacun dans une bouteille d'eau en fin de matinée, après Chichén Itzá (peu d'ombre).",
-  "2026-12-26": "1 comprimé chacun dans une bouteille d'eau en début d'après-midi, à Playa Norte.",
-};
-const SUPP_NIGHT_BEFORE_EARLY = {
-  "2026-12-19": "Ce soir : théanine + magnésium peuvent aider à s'endormir tôt (lever tôt demain).",
-  "2026-12-20": "Ce soir : théanine + magnésium peuvent aider à s'endormir tôt (navette à 7 h 25).",
-  "2026-12-22": "Ce soir : théanine + magnésium peuvent aider à s'endormir tôt (départ 5 h 30).",
+  diveNote: { "2026-12-20": "Avant la plongée : seulement le Bio-K+, rien d'autre." },
 };
 
 // ---------- RESTAURANTS ----------
